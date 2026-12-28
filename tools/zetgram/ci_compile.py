@@ -54,6 +54,8 @@ def main():
     # Verify pinned manifest against all committed paths prior to importing build scripts.
     subprocess.run([sys.executable,"tools/zetgram/check_public_source.py"],check=True)
     subprocess.run([sys.executable,"tools/zetgram/check_ios_brand.py"],check=True)
+    subprocess.run([sys.executable,"tools/zetgram/check_app_group_isolation.py"],check=True)
+    subprocess.run([sys.executable,"tools/zetgram/check_release_privacy.py"],check=True)
     need(platform.system()=="Darwin" and platform.machine()=="arm64","Apple Silicon macOS required")
     need(run("sw_vers","-productVersion").split(".")[0]=="27","macOS 27 needed")
     need(run("xcodebuild","-version").splitlines()[0]=="Xcode 27.1","Select exact Xcode 27.1")
@@ -61,6 +63,11 @@ def main():
     free=shutil.disk_usage(root).free/2**30
     ram=int(run("sysctl","-n","hw.memsize"))/2**30
     print(f"Actual runner: {free:.1f} GiB disk free; {ram:.1f} GiB RAM; {os.cpu_count()} cores")
+    with tempfile.TemporaryDirectory(prefix="zetgram-policy-test-") as testdir:
+        test=pathlib.Path(testdir)/"appgroup-policy"
+        subprocess.run(["xcrun","swiftc","submodules/TelegramUIPreferences/Sources/AlkuGramAppGroup.swift",
+                        "tools/zetgram/appgroup_policy_test.swift","-o",str(test)],check=True)
+        subprocess.run([str(test)],check=True)
     if a.stage=="preflight":return
     # Safety stop gates, estimates rather than observed required resources.
     minimum=10 if a.stage=="analyze" else 35

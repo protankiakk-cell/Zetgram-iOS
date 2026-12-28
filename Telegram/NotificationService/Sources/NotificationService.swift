@@ -790,15 +790,14 @@ private final class NotificationServiceHandler {
         let languagesCategory = "ios"
 
         let appGroupName = "group.\(baseAppBundleId)"
-        try! PasscodeEnvironment.shared.configure(PasscodeConfiguration(appGroupIdentifier: appGroupName, processRole: .appExtension))
-        // AlkuGram: a re-signed build keeps its data in another granted group once the app has moved it there.
-        let maybeAppGroupUrl = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroupName) ?? AlkuGramAppGroup.fallbackGroupUrl(baseBundleId: baseAppBundleId, requireData: true)
-
-        guard let appGroupUrl = maybeAppGroupUrl else {
+        // A free/re-signed preview without this exact entitlement must not
+        // read another app group's account database.
+        guard let appGroupUrl = AlkuGramAppGroup.dataGroupUrl(baseBundleId: baseAppBundleId) else {
             return nil
         }
+        try! PasscodeEnvironment.shared.configure(PasscodeConfiguration(appGroupIdentifier: appGroupName, processRole: .appExtension))
 
-        AlkuGramAppGroup.noteExtensionRun("received, account data opened", groupUrl: appGroupUrl)
+        AlkuGramAppGroup.noteExtensionRun("received, account data opened", baseBundleId: baseAppBundleId)
 
         let rootPath = rootPathForBasePath(appGroupUrl.path)
 
@@ -2861,9 +2860,7 @@ private func alkuGramNoteExtensionRun(_ stage: String) {
     guard let bundleId = Bundle.main.bundleIdentifier, let range = bundleId.range(of: ".", options: .backwards) else {
         return
     }
-    if let groupUrl = AlkuGramAppGroup.dataGroupUrl(baseBundleId: String(bundleId[..<range.lowerBound])) {
-        AlkuGramAppGroup.noteExtensionRun(stage, groupUrl: groupUrl)
-    }
+    AlkuGramAppGroup.noteExtensionRun(stage, baseBundleId: String(bundleId[..<range.lowerBound]))
 }
 
 typealias CMJImage = UIImage

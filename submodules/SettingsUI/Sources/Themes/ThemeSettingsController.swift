@@ -577,14 +577,8 @@ public func themeSettingsController(context: AccountContext, focusOnItemTag: The
     
     let _ = context.engine.themes.wallpapers().start()
     
-    let currentAppIcon: PresentationAppIcon?
     var appIcons = context.sharedContext.applicationBindings.getAvailableAlternateIcons()
-    if let alternateIconName = context.sharedContext.applicationBindings.getAlternateIconName() {
-        currentAppIcon = appIcons.filter { $0.name == alternateIconName }.first
-    } else {
-        currentAppIcon = appIcons.filter { $0.isDefault }.first
-    }
-    
+
     let premiumConfiguration = PremiumConfiguration.with(appConfiguration: context.currentAppConfiguration.with { $0 })
     if premiumConfiguration.isPremiumDisabled || context.account.testingEnvironment {
         appIcons = appIcons.filter { !$0.isPremium } 
@@ -592,7 +586,14 @@ public func themeSettingsController(context: AccountContext, focusOnItemTag: The
     
     let availableAppIcons: Signal<[PresentationAppIcon], NoError> = .single(appIcons)
     let currentAppIconName = ValuePromise<String?>()
-    currentAppIconName.set(currentAppIcon?.name ?? "Blue")
+    func systemAppIconName() -> String? {
+        if let actual = context.sharedContext.applicationBindings.getAlternateIconName() {
+            return appIcons.first(where: { $0.name == actual })?.name
+        }
+        return appIcons.first(where: { $0.isDefault })?.name
+    }
+    currentAppIconName.set(systemAppIconName())
+    var isChangingAppIcon = false
     
     let cloudThemes = Promise<[TelegramTheme]>()
     let updatedCloudThemes = context.engine.themes.themes(accountManager: context.sharedContext.accountManager)
@@ -681,25 +682,45 @@ public func themeSettingsController(context: AccountContext, focusOnItemTag: The
             return current.withUpdatedShowNextMediaOnTap(value)
         }).start()
     }, selectAppIcon: { icon in
-        let _ = (context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: context.account.peerId))
-        |> deliverOnMainQueue).start(next: { peer in
-            let isPremium = peer?.isPremium ?? false
-            if icon.isPremium && !isPremium {
-                var replaceImpl: ((ViewController) -> Void)?
-                let controller = PremiumDemoScreen(context: context, subject: .appIcons, source: .other, action: {
-                    let controller = PremiumIntroScreen(context: context, source: .appIcons)
-                    replaceImpl?(controller)
-                })
-                replaceImpl = { [weak controller] c in
-                    controller?.replace(with: c)
+        guard !isChangingAppIcon else { return }
+        isChangingAppIcon = true
+        let applyIcon = {
+            context.sharedContext.applicationBindings.requestSetAlternateIconName(icon.isDefault ? nil : icon.name, { success in
+                Queue.mainQueue().async {
+                    isChangingAppIcon = false
+                    // System state is authoritative, even after a rejected change.
+                    currentAppIconName.set(systemAppIconName())
+                    if !success {
+                        let data = context.sharedContext.currentPresentationData.with { $0 }
+                        presentControllerImpl?(textAlertController(context: context, title: alkuL("Смена иконки", "Change App Icon"), text: alkuL("Не удалось изменить иконку. Попробуйте снова.", "The app icon could not be changed. Please try again."), actions: [
+                            TextAlertAction(type: .defaultAction, title: data.strings.Common_OK, action: {})
+                        ]), nil)
+                    }
                 }
-                pushControllerImpl?(controller)
-            } else {
-                currentAppIconName.set(icon.name)
-                context.sharedContext.applicationBindings.requestSetAlternateIconName(icon.isDefault ? nil : icon.name, { _ in
-                })
-            }
-        })
+            })
+        }
+        // All eight Zetgram choices are free and need no Telegram peer lookup.
+        if icon.isPremium {
+            let _ = (context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: context.account.peerId))
+            |> deliverOnMainQueue).start(next: { peer in
+                guard peer?.isPremium == true else {
+                    isChangingAppIcon = false
+                    var replaceImpl: ((ViewController) -> Void)?
+                    let controller = PremiumDemoScreen(context: context, subject: .appIcons, source: .other, action: {
+                        let controller = PremiumIntroScreen(context: context, source: .appIcons)
+                        replaceImpl?(controller)
+                    })
+                    replaceImpl = { [weak controller] c in
+                        controller?.replace(with: c)
+                    }
+                    pushControllerImpl?(controller)
+                    return
+                }
+                applyIcon()
+            })
+        } else {
+            applyIcon()
+        }
     }, editTheme: { theme in
         let controller = editThemeController(context: context, mode: .edit(theme), navigateToChat: { peerId in
             let _ = (context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: peerId))

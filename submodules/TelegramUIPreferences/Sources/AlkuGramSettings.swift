@@ -807,6 +807,7 @@ public final class AlkuGramSettingsStore {
         settings.tripleTapEnabled = false
         settings.tripleTapReactions = []
         settings.showNumberOwnerWallet = false
+        settings.giftMarketPrices = false
         settings.liveActivityToggles = false
         settings.liveActivityChatActivity = false
         settings.keepAliveInBackground = false

@@ -459,11 +459,17 @@ public final class ChatMessageInteractiveFileNode: ASDisplayNode {
         return true
     }
 
-    private func transcribe() {
+    private func transcribe(onDeviceOnly: Bool = false) {
         guard self.arguments != nil, let context = self.context, let message = self.message else {
             return
         }
         
+        let useLocal = LocalMessageTranscription.isEnabled(context: context, peerId: message.id.peerId)
+        // Automatic incoming voice transcription must never fall back to Apple
+        // speech services or Telegram's server. Fail closed before eligibility or media access.
+        guard !onDeviceOnly || useLocal else {
+            return
+        }
         if !context.isPremium, case .inProgress = self.audioTranscriptionState {
             return
         }
@@ -471,7 +477,7 @@ public final class ChatMessageInteractiveFileNode: ASDisplayNode {
         let transcriptionText = self.forcedAudioTranscriptionText ?? transcribedText(message: EngineMessage(message))
         // On the device (the speech settings, on by default without Premium) no trial is needed; the server's
         // transcription passes the trial check first (here, or before the device hands a message to the server).
-        if transcriptionText == nil && !LocalMessageTranscription.isEnabled(context: context, peerId: message.id.peerId) && !self.serverTranscriptionAllowed() {
+        if transcriptionText == nil && !useLocal && !self.serverTranscriptionAllowed() {
             return
         }
         
@@ -491,7 +497,7 @@ public final class ChatMessageInteractiveFileNode: ASDisplayNode {
                 }
                 // Made the other way than the switch says now: made anew the new way (the guide of 2026-11-24, §8.3). Asked
                 // only when nothing starts anyway (the server's question shows Premium's tooltip).
-                if !shouldBeginTranscription, LocalMessageTranscription.makesAnew(EngineMessage(message), context: context, serverAllowed: self.serverTranscriptionAllowed()) {
+                if !shouldBeginTranscription, LocalMessageTranscription.makesAnew(EngineMessage(message), context: context, serverAllowed: !onDeviceOnly && self.serverTranscriptionAllowed()) {
                     shouldBeginTranscription = true
                 }
             } else {
@@ -504,7 +510,7 @@ public final class ChatMessageInteractiveFileNode: ASDisplayNode {
                 self.audioTranscriptionState = .inProgress
                 self.requestUpdateLayout(true)
                 
-                if LocalMessageTranscription.isEnabled(context: context, peerId: message.id.peerId) {
+                if useLocal {
                     // On the device with tinyasr, never the server (the user, 2026-11-24; a secret chat always): a message the device doesn't
                     // write keeps why, which the bubble says. The job outlives this node.
                     self.transcribeDisposable = (LocalMessageTranscription.shared.transcribe(context: context, message: EngineMessage(message))
@@ -1271,7 +1277,7 @@ public final class ChatMessageInteractiveFileNode: ASDisplayNode {
                                         guard let strongSelf, strongSelf.transcribeDisposable == nil, case .collapsed = strongSelf.audioTranscriptionState, strongSelf.message?.id == arguments.message.id else {
                                             return
                                         }
-                                        strongSelf.transcribe()
+                                        strongSelf.transcribe(onDeviceOnly: true)
                                     }
                                 }
                             }

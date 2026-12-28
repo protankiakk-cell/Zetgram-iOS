@@ -20,7 +20,6 @@ private final class AlkuGramSettingsControllerArguments {
     var openPlugins: () -> Void = {}
     var resetHints: () -> Void = {}
     var notificationDiagnostics: () -> Void = {}
-    var reportProblem: () -> Void = {}
     var openDeleteUnread: () -> Void = {}
     var openLongText: () -> Void = {}
     var openUnreadButton: () -> Void = {}
@@ -395,7 +394,7 @@ private enum AlkuGramToggle: Int32, CaseIterable {
         #if !ALKUGRAM_APPSTORE
         case .shareRegistrationDates: return alkuL("Анонимно отправлять пары «ID, округлённый до 100 000 → месяц регистрации», которые показывает Telegram. Без вашего ID, имён и номеров. Так оценка даты в профилях становится точнее у всех", "Anonymously send the (ID rounded to 100,000 → registration month) pairs Telegram shows. No ID of yours, names or numbers. This makes the date estimate in profiles more accurate for everyone", "匿名发送 Telegram 显示的（ID 四舍五入到 100,000 → 注册月份）配对。不含你的 ID、姓名或号码。这会让大家的资料日期估计更准确", "إرسال مجهول لأزواج (المعرّف مقرّب إلى 100,000 ← شهر التسجيل) التي يعرضها Telegram. بلا معرّفك أو أسمائك أو أرقامك. يجعل تقدير التاريخ في الملفات أدق للجميع")
         #endif
-        case .voiceAsText: return alkuL("Входящие голосовые сразу расшифровываются на устройстве и показываются текстом. Послушать можно как обычно", "Incoming voice messages are transcribed on the device right away and shown as text. You can still listen as usual", "收到的语音消息会立即在设备上转写并以文字显示。仍可照常收听", "تُنسَخ رسائل الصوت الواردة على الجهاز فورًا وتُعرض كنص. يمكنك الاستماع كالمعتاد")
+        case .voiceAsText: return alkuL("Автоматическая расшифровка входящих голосовых работает только при доступной локальной модели. Иначе запрос не отправляется. Слушать и запускать обычную расшифровку вручную можно как раньше", "Automatic transcription of incoming voice messages only uses the on-device model when available. Otherwise no automatic request is sent. Manual transcription and playback work as usual", "仅在设备端语音可用时自动转写，其他情况下不会自动发送请求。", "نسخ تلقائي على الجهاز فقط عند توفر النموذج المحلي، وإلا فلا يُرسل طلب تلقائي.")
         case .longRoundVideos: return alkuL("Кружок пишется сколько угодно, а при отправке делится на кружки длиной, как в настройках камеры (до 59 с), и остаток", "A video message records as long as you like and is sent as several, each as long as the camera settings allow (up to 59 s), plus the rest", "视频消息可任意时长录制，发送时按相机设置的时长（最长 59 秒）拆分为多条，外加剩余部分", "تُسجَّل رسالة الفيديو بأي طول وتُرسل كعدة رسائل بطول إعدادات الكاميرا (حتى 59 ث) والباقي")
         case .showProfileIdRow: return alkuL("Строка «ID · DC · дата регистрации» в профиле пользователя", "The “ID · DC · registration date” row in user profiles", "用户资料中的「ID · DC · 注册日期」一行", "سطر «المُعرّف · DC · تاريخ التسجيل» في ملف المستخدم")
         case .showMessageIds: return alkuL("Номер сообщения рядом со временем, например «#1234 · 21:08»", "Message number next to the time, e.g. “#1234 · 21:08”", "时间旁的消息编号，例如「#1234 · 21:08」", "رقم الرسالة بجانب الوقت، مثل «#1234 · 21:08»")
@@ -528,7 +527,7 @@ private enum AlkuGramSettingsEntry: ItemListNodeEntry {
     #if !ALKUGRAM_APPSTORE
     case notificationDiagnostics
     #endif
-    case reportProblem
+    case about(String)
     #if !ALKUGRAM_APPSTORE
     case admin
     #endif
@@ -615,7 +614,7 @@ private enum AlkuGramSettingsEntry: ItemListNodeEntry {
         #endif
         case .category:
             return 101
-        case .reportProblem:
+        case .about:
             return 102
         default:
             return self.placement?.0.rawValue ?? 0
@@ -652,7 +651,7 @@ private enum AlkuGramSettingsEntry: ItemListNodeEntry {
         #endif
         case let .category(page):
             return 10_000 + page.rawValue
-        case .reportProblem:
+        case .about:
             return 20_000
         default:
             if let placement = self.placement {
@@ -681,10 +680,8 @@ private enum AlkuGramSettingsEntry: ItemListNodeEntry {
             return ItemListCheckboxItem(presentationData: presentationData, systemStyle: .glass, title: title, subtitle: subtitle, style: .left, checked: checked, zeroSeparatorInsets: false, sectionId: self.section, action: {
                 arguments.setIslandStyle(value)
             })
-        case .reportProblem:
-            return ItemListActionItem(presentationData: presentationData, systemStyle: .glass, title: alkuL("Сообщить о проблеме", "Report a Problem", "报告问题", "الإبلاغ عن مشكلة"), kind: .generic, alignment: .natural, sectionId: self.section, style: .blocks, action: {
-                arguments.reportProblem()
-            })
+        case let .about(text):
+            return ItemListTextItem(presentationData: presentationData, text: .plain(text), sectionId: self.section)
         #if !ALKUGRAM_APPSTORE
         case .notificationDiagnostics:
             return ItemListActionItem(presentationData: presentationData, systemStyle: .glass, title: alkuL("Диагностика уведомлений", "Notification Diagnostics", "通知诊断", "تشخيص الإشعارات"), kind: .generic, alignment: .natural, sectionId: self.section, style: .blocks, action: {
@@ -844,7 +841,7 @@ private func alkuGramSettingsEntries(settings: AlkuGramSettings, isAdmin: Bool, 
         for category in AlkuGramSettingsPage.allCases where category != .main && category != .ton && category != .massBlock {
             entries.append(.category(category))
         }
-        entries.append(.footer(.appearance, alkuL("О Zetgram · Неофициальный клиент Telegram API. Основан на AlkuGram и Telegram iOS. Исходный код: GNU GPL v2. Не связан с Telegram.", "About Zetgram · Unofficial Telegram API client, based on AlkuGram and Telegram iOS. Source code: GNU GPL v2. Not affiliated with Telegram.", "关于 Zetgram · 非官方 Telegram API 客户端，基于 AlkuGram 和 Telegram iOS（GNU GPL v2）。", "عن Zetgram · تطبيق غير رسمي يستخدم Telegram API ومبني على AlkuGram و Telegram iOS، برخصة GNU GPL v2.")))
+        entries.append(.about(alkuL("О Zetgram · Неофициальный клиент Telegram API. Основан на AlkuGram и Telegram iOS. Исходный код: GNU GPL v2. Не связан с Telegram.", "About Zetgram · Unofficial Telegram API client, based on AlkuGram and Telegram iOS. Source code: GNU GPL v2. Not affiliated with Telegram.", "关于 Zetgram · 非官方 Telegram API 客户端，基于 AlkuGram 和 Telegram iOS（GNU GPL v2）。", "عن Zetgram · تطبيق غير رسمي يستخدم Telegram API ومبني على AlkuGram و Telegram iOS، برخصة GNU GPL v2.")))
         return entries
     }
 
@@ -1146,62 +1143,6 @@ public func alkuGramSettingsController(context: AccountContext) -> ViewControlle
         })
     }
     #endif
-    arguments.reportProblem = { [weak controller] in
-        var report = AlkuGramDefaultsBackup.diagnosticsReport()
-        UNUserNotificationCenter.current().getNotificationSettings(completionHandler: { settings in
-            let status: String
-            switch settings.authorizationStatus {
-            case .authorized: status = "authorized"
-            case .denied: status = "DENIED"
-            case .notDetermined: status = "not asked"
-            case .provisional: status = "provisional"
-            case .ephemeral: status = "ephemeral"
-            @unknown default: status = "unknown"
-            }
-            #if ALKUGRAM_APPSTORE
-            let line = "notifications \(status), alerts \(settings.alertSetting == .enabled ? "on" : "OFF")\n"
-            #else
-            let line = "notifications \(status), alerts \(settings.alertSetting == .enabled ? "on" : "OFF"), relay \(AlkuGramWebPush.shared.isEnabled ? "on" : "off") \(AlkuGramWebPush.shared.status)\n"
-            #endif
-            Queue.mainQueue().async {
-                report = line + report
-            }
-        })
-        let presentationData = context.sharedContext.currentPresentationData.with { $0 }
-        let text = alkuL("Отчёт о запусках AlkuGram уйдёт разработчику через @AlkuHelperbot. В нём модель телефона, версия iOS и сборки и что приложение сохранило с прошлых запусков: без сообщений, контактов и значений настроек. Опишите проблему в чате с ботом после отправки.", "A report of AlkuGram's launches goes to the developer via @AlkuHelperbot: the phone model, iOS and build versions and what the app kept from earlier launches — no messages, contacts or setting values. Describe the problem in the bot's chat after sending.", "AlkuGram 启动报告将通过 @AlkuHelperbot 发送给开发者：手机型号、iOS 和构建版本，以及应用从之前启动中保留的内容——不含消息、联系人或设置值。发送后请在机器人聊天中描述问题。", "سيُرسل تقرير تشغيل AlkuGram إلى المطوّر عبر @AlkuHelperbot: طراز الهاتف وإصدار iOS والبناء وما احتفظ به التطبيق من التشغيلات السابقة — بلا رسائل أو جهات اتصال أو قيم إعدادات. صف المشكلة في محادثة البوت بعد الإرسال.")
-        alkuGramPresenter(controller)?.present(textAlertController(context: context, title: alkuL("Сообщить о проблеме", "Report a Problem", "报告问题", "الإبلاغ عن مشكلة"), text: text, actions: [
-            TextAlertAction(type: .genericAction, title: presentationData.strings.Common_Cancel, action: {}),
-            TextAlertAction(type: .defaultAction, title: alkuL("Отправить", "Send", "发送", "إرسال"), action: {
-                let _ = (context.engine.peers.resolvePeerByName(name: "AlkuHelperbot", referrer: nil)
-                |> mapToSignal { result -> Signal<EnginePeer?, NoError> in
-                    if case let .result(peer) = result {
-                        return .single(peer)
-                    }
-                    return .complete()
-                }
-                |> take(1)
-                |> timeout(15.0, queue: Queue.mainQueue(), alternate: .single(nil))
-                |> deliverOnMainQueue).start(next: { peer in
-                    guard let peer else {
-                        alkuGramPresenter(controller)?.present(textAlertController(context: context, title: nil, text: alkuL("Не удалось найти @AlkuHelperbot. Проверьте соединение.", "Couldn't find @AlkuHelperbot. Check your connection.", "找不到 @AlkuHelperbot。请检查网络连接。", "تعذّر العثور على @AlkuHelperbot. تحقق من الاتصال."), actions: [TextAlertAction(type: .defaultAction, title: "OK", action: {})]), in: .window(.root))
-                        return
-                    }
-                    let data = Data(report.utf8)
-                    let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "0"
-                    let id = Int64.random(in: Int64.min ... Int64.max)
-                    let resource = LocalFileMediaResource(fileId: id, size: Int64(data.count), isSecretRelated: false)
-                    context.engine.resources.storeResourceData(id: EngineMediaResource.Id(resource.id), data: data)
-                    let file = TelegramMediaFile(fileId: EngineMedia.Id(namespace: Namespaces.Media.LocalFile, id: id), partialReference: nil, resource: resource, previewRepresentations: [], videoThumbnails: [], immediateThumbnailData: nil, mimeType: "text/plain", size: Int64(data.count), attributes: [.FileName(fileName: "AlkuGram-diagnostics-\(build)-\(Int(Date().timeIntervalSince1970)).txt")], alternativeRepresentations: [])
-                    let message: EnqueueMessage = .message(text: "", attributes: [], inlineStickers: [:], mediaReference: .standalone(media: file), threadId: nil, replyToMessageId: nil, replyToStoryId: nil, localGroupingKey: nil, correlationId: nil, bubbleUpEmojiOrStickersets: [])
-                    let _ = (enqueueMessages(account: context.account, peerId: peer.id, messages: [message])
-                    |> deliverOnMainQueue).start(next: { _ in
-                        let presentationData = context.sharedContext.currentPresentationData.with { $0 }
-                        alkuGramPresenter(controller)?.present(UndoOverlayController(presentationData: presentationData, content: .succeed(text: alkuL("Отчёт отправлен в @AlkuHelperbot", "Report sent to @AlkuHelperbot", "报告已发送至 @AlkuHelperbot", "أُرسل التقرير إلى @AlkuHelperbot"), timeout: nil, customUndoText: nil), elevatedLayout: false, animateInAsReplacement: false, action: { _ in return false }), in: .current)
-                    })
-                })
-            })
-        ]), in: .window(.root))
-    }
     arguments.resetHints = { [weak controller] in
         AlkuGramHints.shared.resetAll()
         let presentationData = context.sharedContext.currentPresentationData.with { $0 }

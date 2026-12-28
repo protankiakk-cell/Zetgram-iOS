@@ -336,7 +336,7 @@ public final class AlkuGramGiftMarket {
     public static let shared = AlkuGramGiftMarket()
 
     public static var isEnabled: Bool {
-        return AlkuGramSettingsStore.shared.current.giftMarketPrices
+        return false // No configured market service in the owner preview.
     }
 
     private let queue = Queue(name: "AlkuGramGiftMarket")

@@ -573,18 +573,12 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
         try! PasscodeEnvironment.shared.configure(PasscodeConfiguration(appGroupIdentifier: appGroupName, processRole: .mainApp, biometricKeychainService: walletBiometricKeychainService), privateAccessGroup: {
             BuildConfig.keychainAccessGroup(baseAppBundleId: baseAppBundleId)
         })
-        // AlkuGram: personal-team signing can't grant the App Group entitlement, so the group container is
-        // unavailable; fall back to the app's own Library directory (no extensions share it then).
-        let realAppGroupUrl = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroupName)
+        // Zetgram uses only this bundle's exact App Group; Personal Team installs
+        // without that entitlement use their own private Library. Never migrate
+        // or read state in a different group's container.
+        let realAppGroupUrl = AlkuGramAppGroup.dataGroupUrl(baseBundleId: baseAppBundleId)
         let libraryUrl = FileManager.default.urls(for: .libraryDirectory, in: .userDomainMask).first
-        // A re-signed build may have other App Groups than group.<bundle id>: the data moves into one of them once, so
-        // the notification extension can read the account and decrypt pushes (`AlkuGramAppGroup`). The group's root
-        // may be shared with the signer's other apps, so `performAppGroupUpgrades` (which deletes its folders) skips it.
-        var alkuGramFallbackGroupUrl: URL?
-        if realAppGroupUrl == nil, let libraryUrl, let groupUrl = AlkuGramAppGroup.fallbackGroupUrl(baseBundleId: baseAppBundleId, requireData: false), AlkuGramAppGroup.moveDataIfNeeded(from: libraryUrl, to: groupUrl) {
-            alkuGramFallbackGroupUrl = groupUrl
-        }
-        let maybeAppGroupUrl = realAppGroupUrl ?? alkuGramFallbackGroupUrl ?? libraryUrl
+        let maybeAppGroupUrl = realAppGroupUrl ?? libraryUrl
         
         let buildConfig = BuildConfig(baseAppBundleId: baseAppBundleId)
         self.buildConfig = buildConfig
@@ -2386,14 +2380,12 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
     }
     
     func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
-        Logger.shared.log("App \(self.episodeId)", "register for notifications: didRegisterForRemoteNotificationsWithDeviceToken (deviceToken: \(hexString(deviceToken)))")
-        AlkuGramDefaultsBackup.notePushRegistration("token received")
+        Logger.shared.log("App \(self.episodeId)", "register for notifications: device token received (redacted)")
         self.notificationTokenPromise.set(.single(deviceToken))
     }
     
     func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {
         Logger.shared.log("App \(self.episodeId)", "register for notifications: didFailToRegisterForRemoteNotificationsWithError (error: \(error))")
-        AlkuGramDefaultsBackup.notePushRegistration("FAILED: \((error as NSError).domain) \((error as NSError).code) \(error.localizedDescription)")
     }
     
     func application(_ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable : Any], fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
@@ -2465,7 +2457,7 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
     public func pushRegistry(_ registry: PKPushRegistry, didUpdate credentials: PKPushCredentials, for type: PKPushType) {
         if #available(iOS 9.0, *) {
             if case PKPushType.voIP = type {
-                Logger.shared.log("App \(self.episodeId)", "pushRegistry credentials: \(credentials.token as NSData)")
+                Logger.shared.log("App \(self.episodeId)", "pushRegistry credentials received (redacted)")
                 
                 self.voipTokenPromise.set(.single(credentials.token))
             }
