@@ -1,0 +1,59 @@
+# Manual compile checks only. Standard runner. No signing credentials.
+name: Zetgram iOS staged compile check
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: Preflight first; no signing or login
+        required: true
+        default: preflight
+        type: choice
+        options: [preflight, analyze, simulator, device]
+      save_compile_archive:
+        description: Save verified compile-only dummy-config ARM64 archive (not installable)
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: zetgram-ios-manual
+  cancel-in-progress: false
+jobs:
+  compile:
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.event.repository.private == false }}
+    runs-on: xcode-27
+    timeout-minutes: 350
+    env:
+      GIT_LFS_SKIP_SMUDGE: "1"
+      DEVELOPER_DIR: /Applications/Xcode_27.1.app/Contents/Developer
+    steps:
+      # Official immutable checkout release.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          lfs: false
+          submodules: false
+          persist-credentials: false
+      - name: Select exact Xcode
+        shell: bash
+        run: |
+          set -eu
+          test -d /Applications/Xcode_27.1.app/Contents/Developer
+          xcodebuild -version
+          df -h .
+      - name: Stage
+        shell: bash
+        env:
+          CI_STAGE: ${{ inputs.stage }}
+        run: python3 tools/zetgram/ci_compile.py --stage "$CI_STAGE"
+      - name: Store verified compile-only device archive, explicitly opted in
+        if: ${{ inputs.stage == 'device' && inputs.save_compile_archive }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: Zetgram-iOS-device-COMPILE-ONLY-NOT-SIGNED-NO-LOGIN
+          path: build-output/compile-only/
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+      # No releases, deploy, push, owner credentials or remote cache.

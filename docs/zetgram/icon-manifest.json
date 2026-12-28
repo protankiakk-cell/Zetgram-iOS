@@ -1,0 +1,972 @@
+{
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlackFilledIcon.appiconset/Icon4@120x120-1.png": [
+  "white_rose",
+  120,
+  120
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlackFilledIcon.appiconset/Icon4@120x120.png": [
+  "white_rose",
+  120,
+  120
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlackFilledIcon.appiconset/Icon4@152x152.png": [
+  "white_rose",
+  152,
+  152
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlackFilledIcon.appiconset/Icon4@167x167.png": [
+  "white_rose",
+  167,
+  167
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlackFilledIcon.appiconset/Icon4@180x180.png": [
+  "white_rose",
+  180,
+  180
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlackFilledIcon.appiconset/Icon4@20x20.png": [
+  "white_rose",
+  20,
+  20
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlackFilledIcon.appiconset/Icon4@29x29.png": [
+  "white_rose",
+  29,
+  29
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlackFilledIcon.appiconset/Icon4@40x40-1.png": [
+  "white_rose",
+  40,
+  40
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlackFilledIcon.appiconset/Icon4@40x40-2.png": [
+  "white_rose",
+  40,
+  40
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlackFilledIcon.appiconset/Icon4@40x40.png": [
+  "white_rose",
+  40,
+  40
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlackFilledIcon.appiconset/Icon4@58x58-2.png": [
+  "white_rose",
+  58,
+  58
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlackFilledIcon.appiconset/Icon4@58x58.png": [
+  "white_rose",
+  58,
+  58
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlackFilledIcon.appiconset/Icon4@60x60.png": [
+  "white_rose",
+  60,
+  60
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlackFilledIcon.appiconset/Icon4@76x76.png": [
+  "white_rose",
+  76,
+  76
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlackFilledIcon.appiconset/Icon4@80x80-1.png": [
+  "white_rose",
+  80,
+  80
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlackFilledIcon.appiconset/Icon4@80x80.png": [
+  "white_rose",
+  80,
+  80
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlackFilledIcon.appiconset/Icon4@87x87.png": [
+  "white_rose",
+  87,
+  87
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlackIcon.appiconset/Icon2@120x120-1.png": [
+  "patina",
+  120,
+  120
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlackIcon.appiconset/Icon2@120x120.png": [
+  "patina",
+  120,
+  120
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlackIcon.appiconset/Icon2@152x152.png": [
+  "patina",
+  152,
+  152
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlackIcon.appiconset/Icon2@167x167.png": [
+  "patina",
+  167,
+  167
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlackIcon.appiconset/Icon2@180x180.png": [
+  "patina",
+  180,
+  180
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlackIcon.appiconset/Icon2@20x20.png": [
+  "patina",
+  20,
+  20
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlackIcon.appiconset/Icon2@29x29.png": [
+  "patina",
+  29,
+  29
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlackIcon.appiconset/Icon2@40x40-1.png": [
+  "patina",
+  40,
+  40
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlackIcon.appiconset/Icon2@40x40-2.png": [
+  "patina",
+  40,
+  40
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlackIcon.appiconset/Icon2@40x40.png": [
+  "patina",
+  40,
+  40
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlackIcon.appiconset/Icon2@58x58-1.png": [
+  "patina",
+  58,
+  58
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlackIcon.appiconset/Icon2@58x58.png": [
+  "patina",
+  58,
+  58
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlackIcon.appiconset/Icon2@60x60.png": [
+  "patina",
+  60,
+  60
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlackIcon.appiconset/Icon2@76x76.png": [
+  "patina",
+  76,
+  76
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlackIcon.appiconset/Icon2@80x80-1.png": [
+  "patina",
+  80,
+  80
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlackIcon.appiconset/Icon2@80x80.png": [
+  "patina",
+  80,
+  80
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlackIcon.appiconset/Icon2@87x87.png": [
+  "patina",
+  87,
+  87
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlueFilledIcon.appiconset/Icon3@120x120-1.png": [
+  "chrome",
+  120,
+  120
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlueFilledIcon.appiconset/Icon3@120x120.png": [
+  "chrome",
+  120,
+  120
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlueFilledIcon.appiconset/Icon3@152x152.png": [
+  "chrome",
+  152,
+  152
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlueFilledIcon.appiconset/Icon3@167x167.png": [
+  "chrome",
+  167,
+  167
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlueFilledIcon.appiconset/Icon3@180x180.png": [
+  "chrome",
+  180,
+  180
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlueFilledIcon.appiconset/Icon3@20x20.png": [
+  "chrome",
+  20,
+  20
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlueFilledIcon.appiconset/Icon3@29x29.png": [
+  "chrome",
+  29,
+  29
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlueFilledIcon.appiconset/Icon3@40x40-1.png": [
+  "chrome",
+  40,
+  40
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlueFilledIcon.appiconset/Icon3@40x40-2.png": [
+  "chrome",
+  40,
+  40
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlueFilledIcon.appiconset/Icon3@40x40.png": [
+  "chrome",
+  40,
+  40
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlueFilledIcon.appiconset/Icon3@58x58-1.png": [
+  "chrome",
+  58,
+  58
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlueFilledIcon.appiconset/Icon3@58x58.png": [
+  "chrome",
+  58,
+  58
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlueFilledIcon.appiconset/Icon3@60x60.png": [
+  "chrome",
+  60,
+  60
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlueFilledIcon.appiconset/Icon3@76x76.png": [
+  "chrome",
+  76,
+  76
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlueFilledIcon.appiconset/Icon3@80x80-1.png": [
+  "chrome",
+  80,
+  80
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlueFilledIcon.appiconset/Icon3@80x80.png": [
+  "chrome",
+  80,
+  80
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlueFilledIcon.appiconset/Icon3@87x87.png": [
+  "chrome",
+  87,
+  87
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlueIcon.appiconset/Icon1@120x120-1.png": [
+  "default",
+  120,
+  120
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlueIcon.appiconset/Icon1@120x120.png": [
+  "default",
+  120,
+  120
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlueIcon.appiconset/Icon1@152x152.png": [
+  "default",
+  152,
+  152
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlueIcon.appiconset/Icon1@167x167.png": [
+  "default",
+  167,
+  167
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlueIcon.appiconset/Icon1@180x180.png": [
+  "default",
+  180,
+  180
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlueIcon.appiconset/Icon1@20x20.png": [
+  "default",
+  20,
+  20
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlueIcon.appiconset/Icon1@29x29.png": [
+  "default",
+  29,
+  29
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlueIcon.appiconset/Icon1@40x40-1.png": [
+  "default",
+  40,
+  40
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlueIcon.appiconset/Icon1@40x40-2.png": [
+  "default",
+  40,
+  40
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlueIcon.appiconset/Icon1@40x40.png": [
+  "default",
+  40,
+  40
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlueIcon.appiconset/Icon1@58x58-1.png": [
+  "default",
+  58,
+  58
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlueIcon.appiconset/Icon1@58x58.png": [
+  "default",
+  58,
+  58
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlueIcon.appiconset/Icon1@60x60.png": [
+  "default",
+  60,
+  60
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlueIcon.appiconset/Icon1@76x76.png": [
+  "default",
+  76,
+  76
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlueIcon.appiconset/Icon1@80x80-1.png": [
+  "default",
+  80,
+  80
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlueIcon.appiconset/Icon1@80x80.png": [
+  "default",
+  80,
+  80
+ ],
+ "Telegram/Telegram-iOS/AppIcons.xcassets/BlueIcon.appiconset/Icon1@87x87.png": [
+  "default",
+  87,
+  87
+ ],
+ "Telegram/Telegram-iOS/BlackClassicIcon.alticon/BlackClassicIcon@2x.png": [
+  "gold",
+  120,
+  120
+ ],
+ "Telegram/Telegram-iOS/BlackClassicIcon.alticon/BlackClassicIcon@3x.png": [
+  "gold",
+  180,
+  180
+ ],
+ "Telegram/Telegram-iOS/BlackClassicIcon.alticon/BlackClassicIconIpad.png": [
+  "gold",
+  76,
+  76
+ ],
+ "Telegram/Telegram-iOS/BlackClassicIcon.alticon/BlackClassicIconIpad@2x.png": [
+  "gold",
+  152,
+  152
+ ],
+ "Telegram/Telegram-iOS/BlackClassicIcon.alticon/BlackClassicIconLargeIpad@2x.png": [
+  "gold",
+  167,
+  167
+ ],
+ "Telegram/Telegram-iOS/BlackClassicIcon.alticon/BlackClassicNotificationIcon.png": [
+  "gold",
+  20,
+  20
+ ],
+ "Telegram/Telegram-iOS/BlackClassicIcon.alticon/BlackClassicNotificationIcon@2x.png": [
+  "gold",
+  40,
+  40
+ ],
+ "Telegram/Telegram-iOS/BlackClassicIcon.alticon/BlackClassicNotificationIcon@3x.png": [
+  "gold",
+  60,
+  60
+ ],
+ "Telegram/Telegram-iOS/BlackFilledIcon.alticon/BlackFilledIcon@2x.png": [
+  "white_rose",
+  120,
+  120
+ ],
+ "Telegram/Telegram-iOS/BlackFilledIcon.alticon/BlackFilledIcon@3x.png": [
+  "white_rose",
+  180,
+  180
+ ],
+ "Telegram/Telegram-iOS/BlackFilledIcon.alticon/BlackFilledIconIpad.png": [
+  "white_rose",
+  76,
+  76
+ ],
+ "Telegram/Telegram-iOS/BlackFilledIcon.alticon/BlackFilledIconIpad@2x.png": [
+  "white_rose",
+  152,
+  152
+ ],
+ "Telegram/Telegram-iOS/BlackFilledIcon.alticon/BlackFilledIconLargeIpad@2x.png": [
+  "white_rose",
+  167,
+  167
+ ],
+ "Telegram/Telegram-iOS/BlackIcon.alticon/BlackIcon@2x.png": [
+  "patina",
+  120,
+  120
+ ],
+ "Telegram/Telegram-iOS/BlackIcon.alticon/BlackIcon@3x.png": [
+  "patina",
+  180,
+  180
+ ],
+ "Telegram/Telegram-iOS/BlackIcon.alticon/BlackIconIpad.png": [
+  "patina",
+  76,
+  76
+ ],
+ "Telegram/Telegram-iOS/BlackIcon.alticon/BlackIconIpad@2x.png": [
+  "patina",
+  152,
+  152
+ ],
+ "Telegram/Telegram-iOS/BlackIcon.alticon/BlackIconLargeIpad@2x.png": [
+  "patina",
+  167,
+  167
+ ],
+ "Telegram/Telegram-iOS/BlackIcon.alticon/BlackNotificationIcon.png": [
+  "patina",
+  20,
+  20
+ ],
+ "Telegram/Telegram-iOS/BlackIcon.alticon/BlackNotificationIcon@2x.png": [
+  "patina",
+  40,
+  40
+ ],
+ "Telegram/Telegram-iOS/BlackIcon.alticon/BlackNotificationIcon@3x.png": [
+  "patina",
+  60,
+  60
+ ],
+ "Telegram/Telegram-iOS/BlueClassicIcon.alticon/BlueClassicIcon@2x.png": [
+  "cherry",
+  120,
+  120
+ ],
+ "Telegram/Telegram-iOS/BlueClassicIcon.alticon/BlueClassicIcon@3x.png": [
+  "cherry",
+  180,
+  180
+ ],
+ "Telegram/Telegram-iOS/BlueClassicIcon.alticon/BlueClassicIconIpad.png": [
+  "cherry",
+  76,
+  76
+ ],
+ "Telegram/Telegram-iOS/BlueClassicIcon.alticon/BlueClassicIconIpad@2x.png": [
+  "cherry",
+  152,
+  152
+ ],
+ "Telegram/Telegram-iOS/BlueClassicIcon.alticon/BlueClassicIconLargeIpad@2x.png": [
+  "cherry",
+  167,
+  167
+ ],
+ "Telegram/Telegram-iOS/BlueClassicIcon.alticon/BlueClassicNotificationIcon.png": [
+  "cherry",
+  20,
+  20
+ ],
+ "Telegram/Telegram-iOS/BlueClassicIcon.alticon/BlueClassicNotificationIcon@2x.png": [
+  "cherry",
+  40,
+  40
+ ],
+ "Telegram/Telegram-iOS/BlueClassicIcon.alticon/BlueClassicNotificationIcon@3x.png": [
+  "cherry",
+  60,
+  60
+ ],
+ "Telegram/Telegram-iOS/BlueFilledIcon.alticon/BlueFilledIcon@2x.png": [
+  "chrome",
+  120,
+  120
+ ],
+ "Telegram/Telegram-iOS/BlueFilledIcon.alticon/BlueFilledIcon@3x.png": [
+  "chrome",
+  180,
+  180
+ ],
+ "Telegram/Telegram-iOS/BlueFilledIcon.alticon/BlueFilledIconIpad.png": [
+  "chrome",
+  76,
+  76
+ ],
+ "Telegram/Telegram-iOS/BlueFilledIcon.alticon/BlueFilledIconIpad@2x.png": [
+  "chrome",
+  152,
+  152
+ ],
+ "Telegram/Telegram-iOS/BlueFilledIcon.alticon/BlueFilledIconLargeIpad@2x.png": [
+  "chrome",
+  167,
+  167
+ ],
+ "Telegram/Telegram-iOS/BlueIcon.alticon/BlueIcon@2x.png": [
+  "default",
+  120,
+  120
+ ],
+ "Telegram/Telegram-iOS/BlueIcon.alticon/BlueIcon@3x.png": [
+  "default",
+  180,
+  180
+ ],
+ "Telegram/Telegram-iOS/BlueIcon.alticon/BlueIconIpad.png": [
+  "default",
+  76,
+  76
+ ],
+ "Telegram/Telegram-iOS/BlueIcon.alticon/BlueIconIpad@2x.png": [
+  "default",
+  152,
+  152
+ ],
+ "Telegram/Telegram-iOS/BlueIcon.alticon/BlueIconLargeIpad@2x.png": [
+  "default",
+  167,
+  167
+ ],
+ "Telegram/Telegram-iOS/BlueIcon.alticon/BlueNotificationIcon.png": [
+  "default",
+  20,
+  20
+ ],
+ "Telegram/Telegram-iOS/BlueIcon.alticon/BlueNotificationIcon@2x.png": [
+  "default",
+  40,
+  40
+ ],
+ "Telegram/Telegram-iOS/BlueIcon.alticon/BlueNotificationIcon@3x.png": [
+  "default",
+  60,
+  60
+ ],
+ "Telegram/Telegram-iOS/DefaultAppIcon.xcassets/AppIconLLC.appiconset/BlueIcon@2x-1.png": [
+  "default",
+  120,
+  120
+ ],
+ "Telegram/Telegram-iOS/DefaultAppIcon.xcassets/AppIconLLC.appiconset/BlueIcon@2x.png": [
+  "default",
+  120,
+  120
+ ],
+ "Telegram/Telegram-iOS/DefaultAppIcon.xcassets/AppIconLLC.appiconset/BlueIcon@3x.png": [
+  "default",
+  180,
+  180
+ ],
+ "Telegram/Telegram-iOS/DefaultAppIcon.xcassets/AppIconLLC.appiconset/BlueIconIpad@2x.png": [
+  "default",
+  152,
+  152
+ ],
+ "Telegram/Telegram-iOS/DefaultAppIcon.xcassets/AppIconLLC.appiconset/BlueIconLargeIpad@2x.png": [
+  "default",
+  167,
+  167
+ ],
+ "Telegram/Telegram-iOS/DefaultAppIcon.xcassets/AppIconLLC.appiconset/BlueNotificationIcon.png": [
+  "default",
+  20,
+  20
+ ],
+ "Telegram/Telegram-iOS/DefaultAppIcon.xcassets/AppIconLLC.appiconset/BlueNotificationIcon@2x-1.png": [
+  "default",
+  40,
+  40
+ ],
+ "Telegram/Telegram-iOS/DefaultAppIcon.xcassets/AppIconLLC.appiconset/BlueNotificationIcon@2x.png": [
+  "default",
+  40,
+  40
+ ],
+ "Telegram/Telegram-iOS/DefaultAppIcon.xcassets/AppIconLLC.appiconset/BlueNotificationIcon@3x.png": [
+  "default",
+  60,
+  60
+ ],
+ "Telegram/Telegram-iOS/DefaultAppIcon.xcassets/AppIconLLC.appiconset/Simple-iTunesArtwork.png": [
+  "default",
+  1024,
+  1024
+ ],
+ "Telegram/Telegram-iOS/DefaultAppIcon.xcassets/AppIconLLC.appiconset/Simple@29x29.png": [
+  "default",
+  29,
+  29
+ ],
+ "Telegram/Telegram-iOS/DefaultAppIcon.xcassets/AppIconLLC.appiconset/Simple@40x40-1.png": [
+  "default",
+  40,
+  40
+ ],
+ "Telegram/Telegram-iOS/DefaultAppIcon.xcassets/AppIconLLC.appiconset/Simple@58x58-1.png": [
+  "default",
+  58,
+  58
+ ],
+ "Telegram/Telegram-iOS/DefaultAppIcon.xcassets/AppIconLLC.appiconset/Simple@58x58.png": [
+  "default",
+  58,
+  58
+ ],
+ "Telegram/Telegram-iOS/DefaultAppIcon.xcassets/AppIconLLC.appiconset/Simple@80x80-1.png": [
+  "default",
+  80,
+  80
+ ],
+ "Telegram/Telegram-iOS/DefaultAppIcon.xcassets/AppIconLLC.appiconset/Simple@80x80.png": [
+  "default",
+  80,
+  80
+ ],
+ "Telegram/Telegram-iOS/DefaultAppIcon.xcassets/AppIconLLC.appiconset/Simple@87x87.png": [
+  "default",
+  87,
+  87
+ ],
+ "Telegram/Telegram-iOS/IconDefault-60@2x.png": [
+  "default",
+  120,
+  120
+ ],
+ "Telegram/Telegram-iOS/IconDefault-60@3x.png": [
+  "default",
+  180,
+  180
+ ],
+ "Telegram/Telegram-iOS/IconDefault-76.png": [
+  "default",
+  76,
+  76
+ ],
+ "Telegram/Telegram-iOS/IconDefault-76@2x.png": [
+  "default",
+  152,
+  152
+ ],
+ "Telegram/Telegram-iOS/IconDefault-83.5@2x.png": [
+  "default",
+  167,
+  167
+ ],
+ "Telegram/Telegram-iOS/IconDefault-Small-40.png": [
+  "default",
+  40,
+  40
+ ],
+ "Telegram/Telegram-iOS/IconDefault-Small-40@2x.png": [
+  "default",
+  80,
+  80
+ ],
+ "Telegram/Telegram-iOS/IconDefault-Small-40@3x.png": [
+  "default",
+  120,
+  120
+ ],
+ "Telegram/Telegram-iOS/IconDefault-Small.png": [
+  "default",
+  29,
+  29
+ ],
+ "Telegram/Telegram-iOS/IconDefault-Small@2x.png": [
+  "default",
+  58,
+  58
+ ],
+ "Telegram/Telegram-iOS/IconDefault-Small@3x.png": [
+  "default",
+  87,
+  87
+ ],
+ "Telegram/Telegram-iOS/New1.alticon/New1-76.png": [
+  "ocean",
+  76,
+  76
+ ],
+ "Telegram/Telegram-iOS/New1.alticon/New1-76@2x.png": [
+  "ocean",
+  152,
+  152
+ ],
+ "Telegram/Telegram-iOS/New1.alticon/New1-83.5@2x.png": [
+  "ocean",
+  167,
+  167
+ ],
+ "Telegram/Telegram-iOS/New1.alticon/New1@2x.png": [
+  "ocean",
+  120,
+  120
+ ],
+ "Telegram/Telegram-iOS/New1.alticon/New1@3x.png": [
+  "ocean",
+  180,
+  180
+ ],
+ "Telegram/Telegram-iOS/New1.alticon/New1_29x29.png": [
+  "ocean",
+  29,
+  29
+ ],
+ "Telegram/Telegram-iOS/New1.alticon/New1_58x58.png": [
+  "ocean",
+  58,
+  58
+ ],
+ "Telegram/Telegram-iOS/New1.alticon/New1_80x80.png": [
+  "ocean",
+  80,
+  80
+ ],
+ "Telegram/Telegram-iOS/New1.alticon/New1_87x87.png": [
+  "ocean",
+  87,
+  87
+ ],
+ "Telegram/Telegram-iOS/New1.alticon/New1_notification.png": [
+  "ocean",
+  20,
+  20
+ ],
+ "Telegram/Telegram-iOS/New1.alticon/New1_notification@2x.png": [
+  "ocean",
+  40,
+  40
+ ],
+ "Telegram/Telegram-iOS/New1.alticon/New1_notification@3x.png": [
+  "ocean",
+  60,
+  60
+ ],
+ "Telegram/Telegram-iOS/New2.alticon/New2-76.png": [
+  "bubblegum",
+  76,
+  76
+ ],
+ "Telegram/Telegram-iOS/New2.alticon/New2-76@2x.png": [
+  "bubblegum",
+  152,
+  152
+ ],
+ "Telegram/Telegram-iOS/New2.alticon/New2-83.5@2x.png": [
+  "bubblegum",
+  167,
+  167
+ ],
+ "Telegram/Telegram-iOS/New2.alticon/New2-Small-40.png": [
+  "bubblegum",
+  40,
+  40
+ ],
+ "Telegram/Telegram-iOS/New2.alticon/New2-Small-40@2x.png": [
+  "bubblegum",
+  80,
+  80
+ ],
+ "Telegram/Telegram-iOS/New2.alticon/New2-Small.png": [
+  "bubblegum",
+  29,
+  29
+ ],
+ "Telegram/Telegram-iOS/New2.alticon/New2-Small@2x.png": [
+  "bubblegum",
+  58,
+  58
+ ],
+ "Telegram/Telegram-iOS/New2.alticon/New2-Small@3x.png": [
+  "bubblegum",
+  87,
+  87
+ ],
+ "Telegram/Telegram-iOS/New2.alticon/New2@2x.png": [
+  "bubblegum",
+  120,
+  120
+ ],
+ "Telegram/Telegram-iOS/New2.alticon/New2@3x.png": [
+  "bubblegum",
+  180,
+  180
+ ],
+ "Telegram/Telegram-iOS/New2.alticon/New2_notification.png": [
+  "bubblegum",
+  20,
+  20
+ ],
+ "Telegram/Telegram-iOS/New2.alticon/New2_notification@3x.png": [
+  "bubblegum",
+  60,
+  60
+ ],
+ "Telegram/Telegram-iOS/Premium.alticon/Premium@2x.png": [
+  "gold",
+  120,
+  120
+ ],
+ "Telegram/Telegram-iOS/Premium.alticon/Premium@3x.png": [
+  "gold",
+  180,
+  180
+ ],
+ "Telegram/Telegram-iOS/PremiumBlack.alticon/PremiumBlack@2x.png": [
+  "patina",
+  120,
+  120
+ ],
+ "Telegram/Telegram-iOS/PremiumBlack.alticon/PremiumBlack@3x.png": [
+  "patina",
+  180,
+  180
+ ],
+ "Telegram/Telegram-iOS/PremiumTurbo.alticon/PremiumTurbo@2x.png": [
+  "cherry",
+  120,
+  120
+ ],
+ "Telegram/Telegram-iOS/PremiumTurbo.alticon/PremiumTurbo@3x.png": [
+  "cherry",
+  180,
+  180
+ ],
+ "Telegram/Telegram-iOS/Telegram.icon/Assets/Zetgram.png": [
+  "default",
+  1024,
+  1024
+ ],
+ "Telegram/Telegram-iOS/WhiteFilledIcon.alticon/WhiteFilledIcon@2x.png": [
+  "white_rose",
+  120,
+  120
+ ],
+ "Telegram/Telegram-iOS/WhiteFilledIcon.alticon/WhiteFilledIcon@3x.png": [
+  "white_rose",
+  180,
+  180
+ ],
+ "Telegram/Watch/App/Assets.xcassets/AppIcon.appiconset/Simple-iTunesArtwork.png": [
+  "default",
+  1024,
+  1024
+ ],
+ "Telegram/Watch/App/Assets.xcassets/AppIcon.appiconset/Simple@58x58.png": [
+  "default",
+  58,
+  58
+ ],
+ "Telegram/Watch/App/Assets.xcassets/AppIcon.appiconset/Simple@80x80.png": [
+  "default",
+  80,
+  80
+ ],
+ "Telegram/Watch/App/Assets.xcassets/AppIcon.appiconset/Simple@87x87.png": [
+  "default",
+  87,
+  87
+ ],
+ "Telegram/Watch/App/Assets.xcassets/AppIcon.appiconset/Watch100@2x.png": [
+  "default",
+  100,
+  100
+ ],
+ "Telegram/Watch/App/Assets.xcassets/AppIcon.appiconset/Watch172@2x.png": [
+  "default",
+  172,
+  172
+ ],
+ "Telegram/Watch/App/Assets.xcassets/AppIcon.appiconset/Watch196@2x.png": [
+  "default",
+  196,
+  196
+ ],
+ "Telegram/Watch/App/Assets.xcassets/AppIcon.appiconset/Watch216@2x.png": [
+  "default",
+  216,
+  216
+ ],
+ "Telegram/Watch/App/Assets.xcassets/AppIcon.appiconset/Watch48@2x.png": [
+  "default",
+  48,
+  48
+ ],
+ "Telegram/Watch/App/Assets.xcassets/AppIcon.appiconset/Watch55@2x.png": [
+  "default",
+  55,
+  55
+ ],
+ "Telegram/Watch/App/Assets.xcassets/AppIcon.appiconset/Watch88@2x.png": [
+  "default",
+  88,
+  88
+ ],
+ "Telegram/WatchApp/tgwatch Watch App/Assets.xcassets/AppIcon.appiconset/AppIcon.png": [
+  "default",
+  1024,
+  1024
+ ],
+ "submodules/TelegramUI/Images.xcassets/AlkuGram/AppIcon.imageset/AlkuGramAppIcon.png": [
+  "default",
+  180,
+  180
+ ],
+ "submodules/TelegramUI/Images.xcassets/AlkuGram/IslandSettingsIcon.imageset/IslandSettingsIcon@3x.png": [
+  "default",
+  90,
+  90
+ ],
+ "submodules/TelegramUI/Images.xcassets/AlkuGram/Logo.imageset/AlkuGramLogo.png": [
+  "default",
+  768,
+  768
+ ],
+ "submodules/TelegramUI/Images.xcassets/Zetgram/bubblegum.imageset/preview.png": [
+  "bubblegum",
+  180,
+  180
+ ],
+ "submodules/TelegramUI/Images.xcassets/Zetgram/cherry.imageset/preview.png": [
+  "cherry",
+  180,
+  180
+ ],
+ "submodules/TelegramUI/Images.xcassets/Zetgram/chrome.imageset/preview.png": [
+  "chrome",
+  180,
+  180
+ ],
+ "submodules/TelegramUI/Images.xcassets/Zetgram/default.imageset/preview.png": [
+  "default",
+  180,
+  180
+ ],
+ "submodules/TelegramUI/Images.xcassets/Zetgram/gold.imageset/preview.png": [
+  "gold",
+  180,
+  180
+ ],
+ "submodules/TelegramUI/Images.xcassets/Zetgram/ocean.imageset/preview.png": [
+  "ocean",
+  180,
+  180
+ ],
+ "submodules/TelegramUI/Images.xcassets/Zetgram/patina.imageset/preview.png": [
+  "patina",
+  180,
+  180
+ ],
+ "submodules/TelegramUI/Images.xcassets/Zetgram/white_rose.imageset/preview.png": [
+  "white_rose",
+  180,
+  180
+ ]
+}
